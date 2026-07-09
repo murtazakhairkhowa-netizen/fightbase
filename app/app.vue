@@ -5,6 +5,7 @@
       <NuxtLink to="/" class="brand">FightBase</NuxtLink>
       <nav class="nav-links">
         <NuxtLink to="/">Home</NuxtLink>
+        <NuxtLink to="/news">News</NuxtLink>
         <NuxtLink to="/about">About</NuxtLink>
         <NuxtLink to="/contact">Contact</NuxtLink>
         <NuxtLink to="/login">Login</NuxtLink>

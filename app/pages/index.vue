@@ -28,12 +28,47 @@
       </div>
 
       <div class="hero-card">
-        <img class="hero-image" src="/images/download" alt="Fighter training and preparing for a fight" />
+        <img class="hero-image" src="/images/islam-makhachev.jpg" alt="Islam Makhachev - UFC Lightweight Champion" />
         <p class="hero-card-label">Featured spotlight</p>
         <h2>Every round has a story.</h2>
         <p>
           From the gym to the ring, share the moments that shaped your journey and inspired others.
         </p>
+      </div>
+    </div>
+
+    <div class="top-fighters-section">
+      <p class="eyebrow">Top UFC Fighters</p>
+      <h2>Some of the names shaping the sport today.</h2>
+      <div class="fighters-photo-grid">
+        <NuxtLink to="/fighters/islam-makhachev" class="fighter-photo-card">
+          <img src="/images/islam-makhachev.jpg" alt="Islam Makhachev" />
+          <div class="fighter-label">
+            <h3>Islam Makhachev</h3>
+            <p>Lightweight champion known for elite grappling, pressure, and calm control.</p>
+          </div>
+        </NuxtLink>
+        <NuxtLink to="/fighters/alex-pereira" class="fighter-photo-card">
+          <img src="/images/alex-pereira.jpg" alt="Alex Pereira" />
+          <div class="fighter-label">
+            <h3>Alex Pereira</h3>
+            <p>Two-division champion with explosive striking and a fearless fighting style.</p>
+          </div>
+        </NuxtLink>
+        <NuxtLink to="/fighters/jon-jones" class="fighter-photo-card">
+          <img src="/images/jon-jones.jpg" alt="Jon Jones" />
+          <div class="fighter-label">
+            <h3>Jon Jones</h3>
+            <p>One of the most decorated athletes in MMA history, famous for technique and versatility.</p>
+          </div>
+        </NuxtLink>
+        <NuxtLink to="/fighters/valentina-shevchenko" class="fighter-photo-card">
+          <img src="/images/valentina-shevchenko.jpg" alt="Valentina Shevchenko" />
+          <div class="fighter-label">
+            <h3>Valentina Shevchenko</h3>
+            <p>A master of precision striking and one of the greatest female fighters ever.</p>
+          </div>
+        </NuxtLink>
       </div>
     </div>
 
@@ -47,29 +82,6 @@
         <strong>Division:</strong> Welterweight<br />
         <strong>Title:</strong> Defending the title
       </p>
-    </div>
-
-    <div class="fighters-section">
-      <p class="eyebrow">Top UFC Fighters</p>
-      <h2>Some of the names shaping the sport today.</h2>
-      <div class="fighter-grid">
-        <article class="fighter-card">
-          <h3>Islam Makhachev</h3>
-          <p>Lightweight champion known for elite grappling, pressure, and calm control.</p>
-        </article>
-        <article class="fighter-card">
-          <h3>Alex Pereira</h3>
-          <p>Two-division champion with explosive striking and a fearless fighting style.</p>
-        </article>
-        <article class="fighter-card">
-          <h3>Jon Jones</h3>
-          <p>One of the most decorated athletes in MMA history, famous for technique and versatility.</p>
-        </article>
-        <article class="fighter-card">
-          <h3>Valentina Shevchenko</h3>
-          <p>A master of precision striking and one of the greatest female fighters ever.</p>
-        </article>
-      </div>
     </div>
 
     <div class="cards">
@@ -155,6 +167,63 @@
   color: #e2e8f0;
 }
 
+.top-fighters-section {
+  margin: 2rem 0 1.5rem;
+}
+
+.top-fighters-section h2 {
+  margin: 0.3rem 0 1rem;
+}
+
+.fighters-photo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.fighter-photo-card {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  display: block;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.fighter-photo-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+  border-color: rgba(250, 204, 21, 0.4);
+}
+
+.fighter-photo-card img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.fighter-label {
+  padding: 1rem;
+}
+
+.fighter-label h3 {
+  margin: 0 0 0.4rem;
+  color: #facc15;
+  font-size: 1.2rem;
+}
+
+.fighter-label p {
+  margin: 0;
+  color: #cbd5e1;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
 .fight-card {
   margin-bottom: 1.5rem;
   padding: 1.2rem 1.3rem;
@@ -172,33 +241,34 @@
   color: #e2e8f0;
 }
 
-.fighters-section {
-  margin: 2rem 0 1.5rem;
-}
-
-.fighter-grid {
+.cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 1rem;
-  margin-top: 1rem;
 }
 
-.fighter-card {
+.cards article {
   background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 14px;
   padding: 1rem;
+  border-radius: 12px;
 }
 
-.fighter-card h3 {
-  margin-top: 0;
-  margin-bottom: 0.4rem;
-  color: #facc15;
-}
-
-@media (max-width: 800px) {
+@media (max-width: 700px) {
   .hero {
     grid-template-columns: 1fr;
+  }
+  
+  .topbar {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  main {
+    padding: 1rem;
+  }
+
+  .page {
+    padding: 1.2rem;
   }
 }
 </style>
